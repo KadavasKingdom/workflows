@@ -2,6 +2,12 @@ name: Publish Package
 
 on:
   workflow_call:
+    inputs:
+      steam_branch:
+        description: 'Target Steam branch'
+        required: false
+        default: 'public'
+        type: string
     secrets:
       gh_token:
         required: true
@@ -29,6 +35,8 @@ jobs:
     - name: Download SCP:SL References
       uses: Axwabo/scpsl-references-downloader@v1
       id: refs
+      with:
+        branch: ${{ inputs.steam_branch }}
 
     - name: Add GitHub NuGet Source
       run: dotnet nuget add source https://nuget.pkg.github.com/KadavasKingdom/index.json --name "github" --username "any" --password ${{ secrets.gh_token }} --store-password-in-clear-text
